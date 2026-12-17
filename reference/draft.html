@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sebastián Prieto Tovar, GIS Analyst</title>
+<meta name="claude:search" content="A one-page personal portfolio website for a GIS analyst and civil engineer. Visitors use the top menu to move between separate pages: home, about, work experience, skills, projects, education and languages, and contact. It looks like a survey map, with topographic contour lines, a magenta route line and a legend-style side panel. Also called a CV site, resume website or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#123341);--land:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6efe9);--soft:light-dark(#4a5d66,#a9bcc2);--brown:light-dark(#a8551b,#d98a4e);--mag:light-dark(#d6127e,#ff4fae);--line:light-dark(#d9dccb,#22404c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--land);color:var(--ink);font:16.5px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:28px}
+a{color:var(--mag)}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line)}
+.note{font-size:13px;color:var(--soft);margin-top:16px}
+.view{display:none}.view.on{display:block}header.view.on{display:flex}
+section.view{border-top:0;min-height:calc(100vh - 130px)}
+.next{display:inline-flex;align-items:center;min-height:44px;margin-top:40px;font-weight:600;text-decoration:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--land) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+nav b a{font-weight:800;color:var(--ink);text-decoration:none}nav div{display:flex;gap:4px;overflow-x:auto}
+nav div a{color:var(--ink);text-decoration:none;padding:12px 10px;font-size:15px;flex:none;border-bottom:3px solid transparent}nav div a:hover{color:var(--mag)}
+nav div a.on{color:var(--mag);border-bottom-color:var(--mag)}
+@media(max-width:700px){nav .wrap{padding-top:8px}nav div{width:100%;margin:0 -10px}}
+</style>
+<nav><div class="wrap"><b><a href="#home">Sebastián Prieto Tovar</a></b><div id="menu"><a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a></div></div></nav>
+
+<style>
+.hero{position:relative;background:var(--sea);overflow:hidden;min-height:min(86vh,760px);display:flex;align-items:center}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.panel{position:relative;background:var(--land);border:1.5px solid var(--ink);padding:clamp(22px,3vw,36px);max-width:520px;margin:48px 0;box-shadow:8px 8px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.panel h1{font-size:clamp(36px,5.5vw,52px)}
+.panel .role{color:var(--brown);font-weight:600;font-size:19px;margin:14px 0 12px}
+.panel p{margin:0 0 20px}
+.legend{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px;font-size:14px}
+.legend span{display:flex;align-items:center;gap:10px}.legend i{width:28px;height:0;border-top:3px solid;flex:none}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--mag);color:#fff;text-decoration:none;font-weight:600;margin:0 8px 20px 0}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+</style>
+<header class="hero view" data-v="home">
+<svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<path d="M560 0 C 640 120 780 160 860 120 C 980 60 1100 120 1200 90 V760 H430 C 470 640 420 560 500 470 C 580 380 470 260 520 150 Z" fill="var(--land)" opacity=".92"/>
+<g fill="none" stroke="var(--brown)" stroke-width="1.3" opacity=".65">
+<path d="M640 260 C 720 200 860 210 920 270 C 990 340 960 450 880 490 C 790 535 680 510 630 440 C 590 380 590 300 640 260 Z"/>
+<path d="M680 290 C 740 250 840 255 885 300 C 935 352 910 430 850 458 C 785 488 705 470 670 420 C 640 375 645 318 680 290 Z"/>
+<path d="M720 320 C 765 295 830 298 855 330 C 885 368 865 415 825 430 C 780 447 735 432 715 400 C 698 372 700 336 720 320 Z"/>
+<path d="M755 348 C 780 335 815 338 828 356 C 842 378 830 398 808 404 C 785 410 762 402 752 386 C 744 372 744 356 755 348 Z" stroke-width="2"/>
+<path d="M600 230 C 700 150 890 160 970 240 C 1060 330 1020 500 900 545 C 780 590 640 560 585 470 C 540 395 545 280 600 230 Z"/>
+<path d="M560 600 C 640 560 760 600 830 640 C 900 680 1000 660 1080 620"/>
+<path d="M520 650 C 620 610 760 650 840 690 C 910 725 1020 705 1200 660"/>
+<path d="M980 120 C 1040 160 1110 150 1200 140"/><path d="M960 170 C 1030 215 1120 200 1200 195"/>
+</g>
+<g fill="none" stroke="var(--ink)" stroke-width="1" opacity=".25">
+<path d="M0 150 H1200M0 300 H1200M0 450 H1200M0 600 H1200M300 0 V760M600 0 V760M900 0 V760"/></g>
+<path d="M520 720 C 600 640 640 600 700 560 C 760 520 790 470 800 420 L 860 330 C 900 270 980 230 1060 210 L 1200 180" fill="none" stroke="var(--mag)" stroke-width="4" stroke-linecap="round"/>
+<g fill="var(--land)" stroke="var(--mag)" stroke-width="3"><circle cx="700" cy="560" r="8"/><circle cx="800" cy="420" r="8"/><circle cx="1060" cy="210" r="8"/></g>
+<g fill="none" stroke="var(--ink)" stroke-width="1.5" opacity=".55" stroke-dasharray="4 6"><circle cx="800" cy="420" r="40"/><circle cx="800" cy="420" r="70"/></g>
+<g font-family="Overpass,sans-serif" font-size="14" fill="var(--ink)"><text x="716" y="580">KP 12+400</text><text x="816" y="414">Valve station</text><text x="1076" y="230">Terminal</text><text x="790" y="368" fill="var(--brown)" font-size="12">2600 m</text></g>
+</svg>
+<div class="wrap" style="width:100%"><div class="panel">
+<h1>Sebastián Prieto Tovar</h1>
+<div class="role">GIS Analyst · Civil Engineer · Database Developer</div>
+<p>I turn spatial data into decisions for pipeline integrity, hazard modelling and asset management, using ArcGIS, Python and well-built databases. Based in Bogotá, Colombia.</p>
+<a class="btn" href="#projects">See my work</a><a class="btn alt" href="#contact">Get in touch</a>
+<div class="legend"><span><i style="border-color:var(--mag)"></i>Pipeline integrity and routing</span><span><i style="border-color:var(--brown)"></i>Terrain and hazard modelling</span><span><i style="border-color:var(--ink);border-top-style:dashed"></i>Gas dispersion zones</span></div>
+</div></div>
+</header>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.about p{max-width:62ch;margin:0 0 16px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.figs div{background:var(--land);padding:22px}.figs b{display:block;font-size:clamp(34px,4vw,46px);font-weight:800;color:var(--mag);line-height:1}.figs span{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" data-v="about"><div class="wrap about">
+<div><h2>About me</h2>
+<p>I'm a civil engineer who works in GIS. Since 2022 I've been a GIS Analyst at Audubon Companies Colombia. My work there covers pipeline integrity analysis, gas dispersion modelling and liquid spill modelling, and I publish the results in ArcGIS Online for engineering teams.</p>
+<p>Before that I spent three years at Esri Colombia as a GIS Support Engineer, helping organisations get ArcGIS working in practice. In 2024 I completed a specialization in database development, so I care as much about how the data is structured as about how the map looks.</p><a class="next" href="#experience">Next: Experience →</a></div>
+<div class="figs"><div><b>7+</b><span>years working in GIS</span></div><div><b>2</b><span>degrees: engineering and databases</span></div><div><b>3</b><span>languages: Spanish, English, French</span></div><div><b>ArcGIS</b><span>Online, Pro and Python automation</span></div></div>
+</div></section>
+
+<style>
+.tl{display:grid;gap:0;border-left:3px solid var(--mag);margin-left:8px}
+.job{position:relative;padding:0 0 40px 32px}.job:last-child{padding-bottom:0}
+.job::before{content:"";position:absolute;left:-11px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--land);border:3px solid var(--mag)}
+.job h3{font-size:24px}.job .co{color:var(--brown);font-weight:600;margin:6px 0 10px}.job ul{margin:0;padding-left:20px;max-width:70ch}.job li{margin-bottom:6px}
+</style>
+<section class="view" data-v="experience"><div class="wrap"><h2>Experience</h2><div class="tl" id="jobs"></div><a class="next" href="#skills">Next: Skills and tools →</a></div></section>
+
+<style>
+[data-v=skills]{background:var(--sea)}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.sk div{background:var(--land);border:1.5px solid var(--ink);padding:24px}.sk h3{font-size:19px;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}.tags span{border:1px solid var(--line);padding:4px 10px;font-size:14px}
+</style>
+<section class="view" data-v="skills"><div class="wrap"><h2>Skills and tools</h2><div class="sk" id="skl"></div><a class="next" href="#projects">Next: Selected work →</a></div></section>
+
+<style>
+.pj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.card{border:1.5px solid var(--ink);display:flex;flex-direction:column}
+.card svg{display:block;width:100%;height:auto;background:var(--sea);border-bottom:1.5px solid var(--ink)}
+.card div{padding:22px}.card h3{font-size:21px;margin-bottom:10px}.card p{margin:0 0 14px}
+</style>
+<section class="view" data-v="projects"><div class="wrap"><h2>Selected work</h2><div class="pj" id="pjs"></div>
+<p class="note">Sample write-ups based on my areas of work. Replace them with real projects, numbers and screenshots you're allowed to share.</p><a class="next" href="#education">Next: Education →</a></div></section>
+
+<style>
+.edu{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(28px,5vw,72px)}
+.ed{border-bottom:1px solid var(--line);padding:16px 0}.ed b{display:block;font-size:19px}.ed span{color:var(--soft)}
+.lang{display:grid;gap:18px}.lang .row{display:grid;grid-template-columns:7em minmax(0,1fr) 3.2em;gap:12px;align-items:center}
+.bar{height:10px;background:var(--line)}.bar i{display:block;height:100%;background:var(--brown)}
+@media(max-width:760px){.edu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" data-v="education"><div class="wrap edu">
+<div><h2>Education</h2>
+<div class="ed"><b>Specialization in Database Development</b><span>Universidad Jorge Tadeo Lozano · 2024</span></div>
+<div class="ed"><b>Civil Engineering</b><span>Universidad Católica de Colombia · 2022</span></div></div>
+<div><h2>Languages</h2><div class="lang" id="lng"></div><a class="next" href="#contact">Next: Contact →</a></div>
+</div></section>
+
+<style>
+#contact{background:var(--ink);color:var(--land);border:0}
+#contact h2{color:var(--land)}#contact p{max-width:60ch;margin:0 0 24px}#contact.view.on{display:flex;align-items:center}#contact .wrap{width:100%}
+.ct{display:flex;flex-wrap:wrap;gap:12px}.ct a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid var(--land);color:var(--land);text-decoration:none}
+.ct a:first-child{background:var(--mag);border-color:var(--mag);color:#fff}
+#contact .note{color:color-mix(in srgb,var(--land) 70%,transparent)}
+footer{background:var(--ink);color:color-mix(in srgb,var(--land) 65%,transparent);font-size:14px;padding:24px 0;border-top:1px solid color-mix(in srgb,var(--land) 20%,transparent)}
+</style>
+<section id="contact" class="view" data-v="contact"><div class="wrap"><h2>Let's work together</h2>
+<p>I'm open to GIS, spatial data and geospatial modelling roles, collaborations and research. The fastest way to reach me is by email.</p>
+<div class="ct"><a href="mailto:you@example.com">you@example.com</a><a href="https://www.linkedin.com/">LinkedIn</a><a href="https://github.com/">GitHub</a></div>
+<p class="note">Add your real email address and profile links here.</p></div></section>
+<footer><div class="wrap">© 2026 Sebastián Prieto Tovar · Bogotá, Colombia</div></footer>
+
+<script>
+{
+const jobs=[
+{t:"GIS Analyst",c:"Audubon Companies Colombia · May 2022 to present",l:["Pipeline integrity analysis and spatial risk assessment for oil and gas assets","Gas dispersion modelling, mapping hazard zones for operations and emergency planning","Liquid spill modelling with Entrust G2 on Azure","Web maps, apps and dashboards in ArcGIS Online; Python scripts to automate geoprocessing"]},
+{t:"GIS Support Engineer",c:"Esri Colombia · 2019 to 2022",l:["Technical support for ArcGIS Pro, ArcGIS Enterprise and ArcGIS Online clients","Troubleshooting data, geodatabase and publishing workflows","Helping teams put GIS to work in their day-to-day processes"]}];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><h3>${j.t}</h3><div class="co">${j.c}</div><ul>${j.l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const sk=[["GIS platforms",["ArcGIS Pro","ArcGIS Online","ArcGIS Enterprise","Survey123","Dashboards","Experience Builder"]],["Programming and data",["Python","ArcPy","SQL","PostgreSQL / PostGIS","Database design"]],["Modelling",["Pipeline integrity","Gas dispersion","Liquid spill modelling","Entrust G2","Terrain analysis"]],["Engineering",["Civil engineering","Hydrology basics","Technical reporting","Client support"]]];
+document.getElementById('skl').innerHTML=sk.map(([h,t])=>`<div><h3>${h}</h3><div class="tags">${t.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+
+const art=[
+`<path d="M0 150 C 80 120 140 140 200 100 C 260 60 330 70 400 40" stroke="var(--mag)" stroke-width="4" fill="none"/><g fill="var(--mag)"><circle cx="120" cy="134" r="7"/><circle cx="260" cy="66" r="7"/></g><path d="M40 60 C 120 30 200 50 240 30M60 190 C 160 170 260 190 380 150" stroke="var(--brown)" fill="none"/>`,
+`<g fill="none" stroke="var(--ink)" stroke-dasharray="5 6"><ellipse cx="200" cy="110" rx="60" ry="36"/><ellipse cx="230" cy="110" rx="120" ry="64"/><ellipse cx="260" cy="110" rx="180" ry="92"/></g><circle cx="190" cy="110" r="9" fill="var(--mag)"/><path d="M60 40 l30 0 l-8 -6 M90 40 l-8 6" stroke="var(--ink)" fill="none"/>`,
+`<path d="M60 40 C 120 70 140 120 200 140 C 260 160 300 150 360 190" stroke="var(--mag)" stroke-width="3" fill="none"/><path d="M150 100 C 180 120 200 150 230 160 C 210 175 170 170 150 140 Z" fill="var(--brown)" opacity=".5"/><path d="M0 120 C 100 100 200 120 400 90" stroke="var(--brown)" fill="none"/>`,
+`<g fill="var(--land)" stroke="var(--ink)"><rect x="40" y="30" width="150" height="70"/><rect x="210" y="30" width="150" height="70"/><rect x="40" y="120" width="320" height="70"/></g><g fill="var(--mag)"><rect x="56" y="70" width="20" height="20"/><rect x="84" y="56" width="20" height="34"/><rect x="112" y="46" width="20" height="44"/></g><path d="M226 80 C 260 50 300 70 344 46" stroke="var(--brown)" stroke-width="3" fill="none"/><path d="M56 160 H340" stroke="var(--line)" stroke-width="10"/><path d="M56 160 H240" stroke="var(--brown)" stroke-width="10"/>`];
+const pj=[
+["Pipeline integrity mapping","Spatial analysis of pipeline segments that combines terrain, crossings and land use to rank where inspection effort should go.","ArcGIS Pro · Python"],
+["Gas dispersion hazard zones","Dispersion results turned into clear hazard footprints for operations and emergency response teams.","Modelling · ArcGIS Online"],
+["Liquid spill pathways","Spill scenarios modelled with Entrust G2 on Azure, then mapped to show where a release could travel and what it could reach.","Entrust G2 · Azure"],
+["Integrity dashboards","ArcGIS Online dashboards and web apps so engineers can check asset status without opening a desktop GIS.","Dashboards · Experience Builder"]];
+document.getElementById('pjs').innerHTML=pj.map(([h,p,t],i)=>`<article class="card"><svg viewBox="0 0 400 220" aria-hidden="true">${art[i]}</svg><div><h3>${h}</h3><p>${p}</p><div class="tags"><span>${t}</span></div></div></article>`).join('');
+
+const lg=[["Spanish","Native",100],["English","C1 · IELTS",85],["French","B2 · TEF Canada",68]];
+document.getElementById('lng').innerHTML=lg.map(([n,l,v])=>`<div><div class="row"><b>${n}</b><div class="bar"><i style="width:${v}%"></i></div><span></span></div><span style="color:var(--soft);font-size:14px">${l}</span></div>`).join('');
+
+const views=[...document.querySelectorAll('.view')],names=views.map(v=>v.dataset.v);
+const titles={home:'Home',about:'About',experience:'Experience',skills:'Skills',projects:'Projects',education:'Education',contact:'Contact'};
+const route=()=>{
+  let h=location.hash.slice(1);if(!names.includes(h))h='home';
+  views.forEach(v=>v.classList.toggle('on',v.dataset.v===h));
+  document.querySelectorAll('#menu a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+  document.title=(h==='home'?'':titles[h]+' · ')+'Sebastián Prieto Tovar, GIS Analyst';
+  window.scrollTo(0,0);
+};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
