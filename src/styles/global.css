@@ -1,0 +1,17 @@
+:root {
+  color-scheme: light dark;
+  --sea: light-dark(#bfe3ee, #123341);
+  --land: light-dark(#fbfbf2, #0d1c24);
+  --ink: light-dark(#13242e, #e6efe9);
+  --brown-contour: light-dark(#a8551b, #d98a4e);
+  --magenta-route: light-dark(#d6127e, #ff4fae);
+}
+body {
+  background-color: var(--land);
+  color: var(--ink);
+  margin: 0;
+  font-family:'Overpass', system-ui, sans-serif;
+}
+h1 {
+  font-weight: 800;
+}
