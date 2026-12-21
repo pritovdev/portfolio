@@ -1,0 +1,14 @@
+.nav{
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 16px;
+  border-bottom: 1.5px solid var(--ink);
+}
+.link{
+  color: var(--ink);
+  text-decoration: none;
+}
+.active{
+  color: var(--magenta-route);
+}
