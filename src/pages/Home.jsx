@@ -1,6 +1,10 @@
+import Hero from "../components/Hero";
+
 function Home() {
 
-  return <h2> Welcome to the homepage </h2>
+  return (
+    <Hero />
+  )
 }
 
 export default Home

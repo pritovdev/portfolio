@@ -1,0 +1,31 @@
+.hero {
+  background: var(--sea);
+  padding: 12px;
+}
+.panel {
+  background: var(--land);
+  border: 1.5px solid var(--ink);
+  padding: 12px;
+  max-width: 520px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  background: var(--magenta-route);
+  color: var(--land);
+  border: 1.5px solid var(--magenta-route);
+  text-decoration: none;
+  font-weight: 800;
+}
+.secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
