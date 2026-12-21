@@ -1,4 +1,4 @@
-import { Routes, Route, Link } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Education from "./pages/Education";
@@ -7,21 +7,14 @@ import Home from "./pages/Home";
 import Projects from "./pages/Projects";
 import Skills from "./pages/Skills";
 import NotFound from "./pages/NotFound";
+import Nav from "./components/Nav";
 
 
 function App() {
 
   return (
     <>
-      <nav>
-        <Link to="/">Home</Link>
-        <Link to="/about">About</Link>
-        <Link to="/experience">Experience</Link>
-        <Link to="/skills">Skills</Link>
-        <Link to="/projects">Projects</Link>
-        <Link to="/education">Education</Link>
-        <Link to="/contact">Contact</Link>
-      </nav>
+      <Nav />
 
       <Routes>
         <Route path="/about" element={<About />} />
