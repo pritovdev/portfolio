@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
+import HeroMap from "./HeroMap";
 import styles from "./Hero.module.css";
 
 function Hero() {
   return (
     <header className={styles.hero}>
+      <HeroMap />
       <div className={styles.panel}>
         <h1>Sebastián Prieto Tovar</h1>
         <p className={styles.role}>GIS Analyst · Database Developer · Civil Engineer</p>
