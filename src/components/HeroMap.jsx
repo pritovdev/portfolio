@@ -26,7 +26,7 @@ function HeroMap() {
         <circle cx="800" cy="420" r="70"/>
       </g>
       <g fontFamily="Overpass,sans-serif" fontSize="14" fill="var(--ink)">
-        <text x="716" y="580">KP 12+400</text>
+        <text x="716" y="580">KP 124+00</text>
         <text x="816" y="414">Valve station</text>
         <text x="1076" y="230">Terminal</text>
         <text x="790" y="368" fill="var(--brown-contour)" fontSize="12">2600 m</text>
