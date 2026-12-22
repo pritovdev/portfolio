@@ -69,5 +69,5 @@
   color: var(--brown-contour);
 }
 .dispersion {
-  border-top: 3px dashed;
+  border-top-style: dashed;
 }
