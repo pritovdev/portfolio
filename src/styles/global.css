@@ -6,6 +6,14 @@
   --brown-contour: light-dark(#a8551b, #d98a4e);
   --magenta-route: light-dark(#d6127e, #ff4fae);
 }
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main{
+  flex: 1;
+}
 body {
   background-color: var(--land);
   color: var(--ink);
