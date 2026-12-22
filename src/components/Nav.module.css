@@ -1,9 +1,10 @@
 .nav{
   display: flex;
-  gap: 6px;
+  gap: 16px;
   flex-wrap: wrap;
   padding: 16px;
   border-bottom: 1.5px solid var(--ink);
+  justify-content: flex-end;
 }
 .link{
   color: var(--ink);
