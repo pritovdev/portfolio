@@ -1,3 +1,5 @@
+import styles from "./About.module.css";
+
 const facts = [
   {value: "7+", label: "years working in GIS"},
   {value: "2", label: "degrees: Engineering and Databases"},
@@ -7,16 +9,16 @@ const facts = [
 
 function About() {
   return (
-    <section>
+    <section className={styles.about}>
       <div>
         <h1>About Me</h1>
         <p>I'm a civil engineer who works in GIS. Since 2022 I've been a GIS Analyst at Audubon Companies Colombia. My work there covers pipeline integrity analysis, gas dispersion modeling and liquid spill modeling, and I publish the results in ArcGIS Online for engineering teams.</p>
         <p>Before that I spent three years at Esri Colombia as a GIS Support Engineer, helping organizations get ArcGIS working in practice. In 2024 I completed a specialization in database development, so I care as much about how the data is structured as about how the map looks.</p>
       </div>
-      <div>
+      <div className={styles.facts}>
         {facts.map((fact) => (
-          <div key={fact.value}>
-            <strong>{fact.value}</strong>
+          <div key={fact.value} className={styles.fact}>
+            <strong className={styles.value}>{fact.value}</strong>
             <p>{fact.label}</p>
           </div>
         ))}
