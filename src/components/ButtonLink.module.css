@@ -1,0 +1,20 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  background: var(--magenta-route);
+  color: var(--land);
+  border: 1.5px solid var(--magenta-route);
+  text-decoration: none;
+  font-weight: 800;
+}
+.secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.link{
+  color: var(--ink);
+  text-decoration: none;
+}
