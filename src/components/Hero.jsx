@@ -9,7 +9,7 @@ function Hero() {
       <div className={styles.panel}>
         <h1 className={styles.role}>Sebastián Prieto Tovar</h1>
         <p className={styles.role}>GIS Analyst · Database Developer · Civil Engineer</p>
-        <p>I turn spatial data into decisions for pipeline integrity, hazard modelling and asset management, using ArcGIS, Python and well-built databases. Based in Bogotá, Colombia.</p>
+        <p>I turn spatial data into decisions for pipeline integrity, hazard modeling and asset management, using ArcGIS, Python and well-built databases. Based in Bogotá, Colombia.</p>
         <div className={styles.actions}>
           <Link className={styles.button} to="/projects">Projects</Link>
           <Link className={`${styles.button} ${styles.secondary}`} to="/contact">Get in touch</Link>
@@ -21,7 +21,7 @@ function Hero() {
           </li>
           <li>
             <span className={`${styles.line} ${styles.terrain}`} aria-hidden="true"></span>
-            Terrain and hazard modelling
+            Terrain and hazard modeling
           </li>
           <li>
             <span className={`${styles.line} ${styles.dispersion}`} aria-hidden="true"></span>
