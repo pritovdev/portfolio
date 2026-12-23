@@ -2,9 +2,9 @@ import ButtonLink from "../components/ButtonLink";
 import styles from "./About.module.css";
 
 const facts = [
-  {value: "7", label: "years working in GIS"},
-  {value: "2", label: "degrees: Engineering and Databases"},
-  {value: "3", label: "languages: Spanish, English, French"},
+  {value: "7", label: "Years working in GIS"},
+  {value: "2", label: "Degrees: Engineering and Databases"},
+  {value: "3", label: "Languages: Spanish, English, French"},
   {value: "ArcGIS", label: "Online, Pro and Python"}
 ];
 
