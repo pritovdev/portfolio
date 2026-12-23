@@ -1,0 +1,45 @@
+.experience {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 48px 16px;
+}
+.experience h1 {
+  margin-top: 0;
+}
+.timeline {
+  margin-left: 8px;
+  border-left: 3px solid var(--magenta-route);
+}
+.job {
+  position: relative;
+  padding: 0 0 40px 32px;
+}
+.job::before {
+  content: "";
+  position: absolute;
+  left: -11px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--magenta-route);
+  border-radius: 50%;
+  background: var(--land);
+}
+.job h2 {
+  margin: 0;
+}
+.job:last-child {
+  padding-bottom: 0;
+}
+.company {
+  margin: 6px 0 12px;
+  color: var(--brown-contour);
+  font-weight: 800;
+}
+.job ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.job li {
+  margin-bottom: 6px;
+}
