@@ -26,6 +26,12 @@
   color: var(--magenta-route);
   font-size: 36px;
 }
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
 
 @media (min-width: 760px) {
   .about {
