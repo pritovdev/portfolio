@@ -1,9 +1,9 @@
-import styles from "./Experience.module.css";
+import Timeline from "../components/Timeline";
 
 const jobs = [
   {
     title: "GIS Analyst",
-    company: "Audubon Companies Colombia",
+    place: "Audubon Companies Colombia",
     dates: "May 2022 – Present",
     points: [
       "Pipeline integrity analysis and spatial risk assessment for oil and gas assets",
@@ -14,7 +14,7 @@ const jobs = [
   },
   {
     title: "Support Engineer",
-    company: "Esri Colombia",
+    place: "Esri Colombia",
     dates: "November 2019 – May 2022",
     points: [
       "Software licensing for desktop and online services",
@@ -26,21 +26,9 @@ const jobs = [
 
 function Experience() {
   return (
-    <section className={styles.experience}>
+    <section className="page">
       <h1>Experience</h1>
-      <div className={styles.timeline}>
-        {jobs.map((job) => (
-          <article key={job.company} className={styles.job}>
-            <h2>{job.title}</h2>
-            <p className={styles.company}>{job.company} ({job.dates})</p>
-            <ul>
-              {job.points.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-          </article>
-        ))}
-      </div>
+      <Timeline items={jobs} />
     </section>
   )
 }
