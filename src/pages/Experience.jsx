@@ -1,3 +1,5 @@
+import styles from "./Experience.module.css";
+
 const jobs = [
   {
     title: "GIS Analyst",
@@ -20,24 +22,25 @@ const jobs = [
       "Project guidance: creation, tools and management",
     ],
   },
-
 ]
 
 function Experience() {
   return (
-    <section>
+    <section className={styles.experience}>
       <h1>Experience</h1>
-      {jobs.map((job) => (
-        <article key={job.company}>
-          <h2>{job.title}</h2>
-          <p>{job.company} ({job.dates})</p>
-          <ul>
-            {job.points.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
-        </article>
-      ))}
+      <div className={styles.timeline}>
+        {jobs.map((job) => (
+          <article key={job.company} className={styles.job}>
+            <h2>{job.title}</h2>
+            <p className={styles.company}>{job.company} ({job.dates})</p>
+            <ul>
+              {job.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
     </section>
   )
 }
