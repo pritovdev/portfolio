@@ -1,0 +1,46 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  max-width: 560px;
+  margin-top: 24px;
+}
+.form label {
+  margin-bottom: 6px;
+  font-weight: 800;
+}
+.form input,
+.form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 10px 12px;
+  background: transparent;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  font: inherit;
+}
+.form input {
+  min-height: 44px;
+}
+.form textarea {
+  resize: vertical;
+}
+.form input:focus-visible,
+.form textarea:focus-visible,
+.form button:focus-visible {
+  outline: 3px solid var(--magenta-route);
+  outline-offset: 2px;
+}
+.form button {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 20px;
+  background: var(--magenta-route);
+  color: var(--land);
+  border: 1.5px solid var(--magenta-route);
+  border-radius: 0;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
