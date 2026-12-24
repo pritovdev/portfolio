@@ -47,3 +47,54 @@
   font-weight: 800;
   cursor: pointer;
 }
+.form button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.notice {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 360px;
+  padding: 8px 8px 8px 16px;
+  background: var(--land);
+  border: 1.5px solid var(--ink);
+  border-left: 8px solid var(--magenta-route);
+}
+.notice p {
+  flex: 1;
+  margin: 0;
+  padding: 10px 0;
+}
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  cursor: pointer;
+}
+.close:hover {
+  background: var(--sea);
+}
+.close:focus-visible {
+  outline: 3px solid var(--magenta-route);
+  outline-offset: -3px;
+}
+
+@media (min-width: 760px) {
+  .notice {
+    top: auto;
+    bottom: 16px;
+  }
+}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { X } from "lucide-react";
 import styles from "./Contact.module.css";
 
 function Contact() {
@@ -6,7 +7,7 @@ function Contact() {
   async function handleSubmit(event) {
     event.preventDefault();
     const form = event.target;
-    setStatus("sent");
+    setStatus("sending");
 
     try {
       const response = await fetch(form.action, {
@@ -36,9 +37,21 @@ function Contact() {
               <input id="email" name="email" type="email" autoComplete="email" required />
               <label htmlFor="message">Message</label>
               <textarea id="message" name="message" rows="6" required />
-              {status === "error" && <p role="alert">The message was not sent! Please try again later.</p>}
               <button type="submit" disabled={status === "sending"}>Send Message</button>
             </form>
+            {status === "error" && (
+              <div className={styles.notice} role="alert">
+                <p>Your message was not sent. Please try again later.</p>
+                <button
+                  type="button"
+                  className={styles.close}
+                  aria-label="Close"
+                  onClick={() => setStatus("idle")}
+                >
+                  <X size={20} aria-hidden="true" />
+                </button>
+              </div>
+            )}
           </>
         )}
       </div>
