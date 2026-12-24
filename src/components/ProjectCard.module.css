@@ -1,0 +1,71 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 1.5px solid var(--ink);
+}
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+.card h3 {
+  margin: 8px 0;
+  font-size: 16px;
+}
+.card p {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.link {
+  color: var(--ink);
+  text-decoration: none;
+}
+/* Stretches the link over the whole card, so all of it is clickable */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.card:hover {
+  border-color: var(--magenta-route);
+}
+.card:hover .link {
+  color: var(--magenta-route);
+}
+.link:focus-visible {
+  outline: none;
+}
+.link:focus-visible::after {
+  outline: 3px solid var(--magenta-route);
+  outline-offset: 2px;
+}
+.points {
+  margin: 0 0 20px;
+  padding-left: 20px;
+}
+.points li {
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  padding: 4px 10px;
+  background: var(--sea);
+  font-size: 14px;
+}
+.card .action {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: auto 0 0;
+  color: var(--magenta-route);
+  font-weight: 800;
+}
