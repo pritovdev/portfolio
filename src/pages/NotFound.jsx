@@ -1,5 +1,12 @@
+import ButtonLink from "../components/ButtonLink";
+
 function NotFound() {
-  return <h1> NOT FOUND </h1>
+  return (
+    <section className="page">
+      <h1> Page not found </h1>
+      <ButtonLink to="/">Back to Home</ButtonLink>
+    </section>
+  )
 }
 
 export default NotFound
