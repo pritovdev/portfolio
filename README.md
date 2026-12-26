@@ -1,16 +1,52 @@
-# React + Vite
+# Sebastián Prieto | Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+I'm a GIS Analyst, Database Developer and Civil Engineer based in Bogotá, Colombia. This is the code of my personal site, where I share my experience, skills and projects.
 
-Currently, two official plugins are available:
+**Live site:** [gisprieto.dev](https://gisprieto.dev)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+![Home page: a survey map with contour lines and a pipeline route](docs/home.webp)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Survey map design, with contour lines and a pipeline route drawn in SVG
+- Light and dark mode, following the visitor's device
+- Works on phones, with a sidebar menu on small screens
+- Contact form that sends messages without leaving the site
+- Reusable components for the timeline, buttons and project cards
 
-## Expanding the ESLint configuration
+## Built with
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **React**: components and pages
+- **React Router**: one route per page
+- **Vite**: development server and production build
+- **CSS Modules**: styles for each component, with shared CSS variables for the colors
+- **Formspree**: delivers the contact form messages
+- **Lucide** and **Overpass**: icons and font
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org) 22.12 or later.
+
+```bash
+git clone https://github.com/pritovdev/portfolio.git
+cd portfolio
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173.
+
+## Deployment
+
+The site is hosted on Hostinger, which builds and publishes the `main` branch from GitHub.
+
+## What's next
+
+- An interactive map of earthquakes in Colombia, using public USGS data
+- A pipeline route analysis with public elevation data
+- A Bogotá services finder with PostGIS and FastAPI
+
+## Contact
+
+- [Contact form](https://gisprieto.dev/contact)
+- [LinkedIn](https://www.linkedin.com/in/sebasti%C3%A1n-prieto-tovar-1b9596206/)
