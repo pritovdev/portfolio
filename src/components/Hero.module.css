@@ -22,9 +22,12 @@
   flex-wrap: wrap;
   gap: 8px;
 }
-.hero svg {
+.map {
   position: absolute;
   inset: 0;
+}
+.map svg {
+  display: block;
   width: 100%;
   height: 100%;
 }
@@ -54,4 +57,54 @@
 }
 .dispersion {
   border-top-style: dashed;
+}
+
+/* Small screens: map on top, panel below */
+@media (max-width: 759px) {
+  .hero {
+    display: block;
+    min-height: 0;
+    padding: 0 12px 24px;
+    background: var(--land);
+  }
+  .map {
+    /* The drawing is wider than the screen, so we can choose which part to show */
+    --map-width: max(900px, 165vw);
+    position: relative;
+    height: clamp(300px, 60vw, 420px);
+    margin: 0 -12px;
+    overflow: hidden;
+    background: var(--sea);
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .map svg {
+    position: absolute;
+    top: calc(var(--map-width) * -0.128);
+    left: calc(50% - var(--map-width) * 0.683);
+    width: var(--map-width);
+    height: auto;
+    aspect-ratio: 1200 / 760;
+  }
+  /* The drawing is smaller here, so the labels need a bigger font */
+  .map text {
+    font-size: 18px;
+  }
+  /* Valve station: moved away from the route */
+  .map text:nth-of-type(2) {
+    transform: translate(4px, 12px);
+  }
+  /* Terminal: moved left so the screen edge doesn't cut it */
+  .map text:nth-of-type(3) {
+    text-anchor: end;
+    transform: translate(-20px, 30px);
+  }
+  /* 2600 m: moved away from the route */
+  .map text:nth-of-type(4) {
+    font-size: 16px;
+    transform: translate(-34px, 4px);
+  }
+  .panel {
+    max-width: none;
+    margin-top: -24px;
+  }
 }

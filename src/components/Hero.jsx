@@ -5,7 +5,9 @@ import ButtonLink from "./ButtonLink";
 function Hero() {
   return (
     <header className={styles.hero}>
-      <HeroMap />
+      <div className={styles.map}>
+        <HeroMap />
+      </div>
       <div className={styles.panel}>
         <h1>Sebastián Prieto Tovar</h1>
         <p className={styles.role}>GIS Analyst · Database Developer · Civil Engineer</p>
