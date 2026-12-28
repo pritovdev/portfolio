@@ -1,4 +1,8 @@
+import { useText } from "../locales/useText";
+
 function HeroMap() {
+  const text = useText().home;
+
   return (
     <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <path d="M560 0 C 640 120 780 160 860 120 C 980 60 1100 120 1200 90 V760 H430 C 470 640 420 560 500 470 C 580 380 470 260 520 150 Z" fill="var(--land)" opacity=".92"/>
@@ -27,8 +31,8 @@ function HeroMap() {
       </g>
       <g fontFamily="Overpass,sans-serif" fontSize="14" fill="var(--ink)">
         <text x="716" y="580">KP 124+00</text>
-        <text x="816" y="414">Valve station</text>
-        <text x="1076" y="230">Terminal</text>
+        <text x="816" y="414">{text.valveStation}</text>
+        <text x="1076" y="230">{text.terminal}</text>
         <text x="790" y="368" fill="var(--brown-contour)" fontSize="12">2600 m</text>
         </g>
 </svg>

@@ -1,4 +1,6 @@
+import { useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
+import { useLanguage, useText } from "./locales/useText";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Education from "./pages/Education";
@@ -13,6 +15,15 @@ import Footer from "./components/Footer";
 
 function App() {
   const prefixes = ["/", "/es", "/fr"];
+  const language = useLanguage();
+  const { title, description } = useText().site;
+
+  // Updates the parts of index.html that React doesn't draw
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.title = title;
+    document.querySelector('meta[name="description"]').content = description;
+  }, [language, title, description]);
 
   return (
     <>

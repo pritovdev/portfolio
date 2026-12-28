@@ -18,6 +18,135 @@ const es = {
   nav: {
     home: "Inicio", about: "Sobre mí", experience: "Experiencia", skills: "Habilidades", projects: "Proyectos", education: "Educación", contact: "Contacto", menu: "Menú", open: "Abrir menú", close: "Cerrar menú",
   },
+  site: {
+    title: "Sebastián Prieto | Analista SIG",
+    description: "Analista SIG, desarrollador de bases de datos e ingeniero civil en Bogotá, Colombia. Datos espaciales para la integridad de tuberías, la modelación de amenazas y la gestión de activos.",
+    footer: "© 2026 Sebastián Prieto Tovar · Bogotá, Colombia",
+  },
+  home: {
+    role: "Analista SIG · Desarrollador de Bases de Datos · Ingeniero Civil",
+    summary: "Desde Bogotá, Colombia, convierto datos espaciales en información para tomar decisiones sobre integridad de tuberías, amenazas y gestión de activos. Trabajo con ArcGIS, Python y bases de datos bien estructuradas.",
+    projectsButton: "Proyectos",
+    contactButton: "Escríbeme",
+    pipeline: "Integridad y trazado de tuberías",
+    terrain: "Modelación de terreno y amenazas",
+    dispersion: "Zonas de dispersión de gas",
+    valveStation: "Estación de válvulas",
+    terminal: "Terminal",
+  },
+  experience: {
+    title: "Experiencia",
+    jobs: [
+      {
+        title: "Analista SIG",
+        place: "Audubon Companies Colombia",
+        dates: "Mayo 2022 – Actualidad",
+        points: [
+          "Análisis de integridad de tuberías y evaluación espacial de riesgos en activos de petróleo y gas",
+          "Modelación de dispersión de gases y mapas de zonas de peligro para la operación y los planes de emergencia",
+          "Modelación de derrames de líquidos con Entrust G2 en Azure",
+          "Mapas web, aplicaciones y tableros en ArcGIS Online, y scripts de Python para automatizar el geoprocesamiento",
+        ],
+      },
+      {
+        title: "Ingeniero de Soporte",
+        place: "Esri Colombia",
+        dates: "Noviembre 2019 – Mayo 2022",
+        points: [
+          "Licenciamiento de software de escritorio y de servicios en línea",
+          "Soporte técnico para resolver errores de ArcGIS",
+          "Acompañamiento en proyectos: creación, herramientas y gestión",
+        ],
+      },
+    ],
+  },
+  skills: {
+    title: "Habilidades y herramientas",
+    groups: [
+      {
+        name: "SIG",
+        skills: ["ArcGIS Pro", "ArcGIS Online", "ArcGIS Enterprise", "Survey123", "Dashboards", "Experience Builder"],
+      },
+      {
+        name: "Programación y datos",
+        skills: ["Python", "ArcPy", "SQL", "PostgreSQL / PostGIS", "Oracle", "Diseño de bases de datos"],
+      },
+      {
+        name: "Modelación e ingeniería",
+        skills: ["Integridad de tuberías", "Dispersión de gases", "Derrames de líquidos", "Análisis de terreno", "Ingeniería civil"],
+      },
+      {
+        name: "Web y visualización",
+        skills: ["JavaScript", "HTML", "CSS", "Power BI", "Tableau", "React", "Git & GitHub"],
+      },
+    ],
+  },
+  projects: {
+    title: "Proyectos",
+    howItWasBuilt: "Cómo lo hice",
+    items: [
+      {
+        name: "Sitio web del portafolio",
+        summary: "Este mismo sitio: un portafolio personal inspirado en los mapas topográficos, que se adapta a celulares y computadores y tiene modo claro y oscuro.",
+        points: [
+          "Componentes de React reutilizables y una ruta para cada página",
+          "Mapa de la página de inicio dibujado en SVG",
+          "Formulario de contacto que envía el mensaje sin salir del sitio",
+          "Cada novedad se desarrolla en su propia rama de Git y se integra con un pull request",
+        ],
+        tools: ["React", "JavaScript", "CSS", "React Router", "Vite", "Git & GitHub"],
+        href: "https://github.com/pritovdev/portfolio",
+        action: "Ver el código en GitHub",
+      },
+    ],
+  },
+  education: {
+    title: "Educación",
+    degrees: [
+      {
+        title: "Especialización en Desarrollo de Bases de Datos",
+        place: "Universidad Jorge Tadeo Lozano",
+        dates: "Agosto 2024",
+        points: [
+          "Arquitectura de datos, y diseño, desarrollo y administración de bases de datos para mejorar su rendimiento",
+          "Proyecto de bodega de datos con servicios de Oracle, con reportes y tableros en herramientas como Tableau",
+          "Proyecto final: una base de datos para que pequeños negocios, sobre todo restaurantes, manejen su facturación, pedidos e inventario",
+        ],
+      },
+      {
+        title: "Ingeniería Civil",
+        place: "Universidad Católica de Colombia",
+        dates: "Abril 2022",
+        points: [
+          "Métodos y procedimientos para diseñar estructuras a partir del análisis de cargas, terreno y demás variables que las afectan",
+          "Diplomado en “Project Management & Liderazgo”, que cursé como opción de grado y me dio bases en gestión de proyectos",
+        ],
+      },
+    ],
+    languagesTitle: "Idiomas",
+    languages: [
+      { name: "Español", level: "Nativo" },
+      { name: "Inglés", level: "C1 (TOEFL iBT)" },
+      { name: "Francés", level: "B2 (TEF Canada)" },
+    ],
+    coursesTitle: "Cursos",
+    coursesIntro: "Más de 20 cursos terminados en Platzi, entre ellos:",
+  },
+  contact: {
+    title: "Contacto",
+    intro: "¿Tienes una pregunta o un proyecto en mente? ¡Escríbeme!",
+    name: "Nombre",
+    email: "Correo electrónico",
+    message: "Mensaje",
+    send: "Enviar mensaje",
+    sent: "¡Gracias! Tu mensaje fue enviado.",
+    error: "No se pudo enviar tu mensaje. Inténtalo de nuevo más tarde.",
+    close: "Cerrar",
+  },
+  notFound: {
+    title: "Página no encontrada",
+    button: "Volver al inicio",
+  },
 };
 
 export default es;
