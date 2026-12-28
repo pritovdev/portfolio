@@ -1,0 +1,38 @@
+.languages {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  text-decoration: none;
+}
+.active {
+  color: var(--magenta-route);
+  border-color: var(--magenta-route);
+  font-weight: 800;
+}
+.link:focus-visible {
+  outline: 3px solid var(--magenta-route);
+  outline-offset: 2px;
+}
+
+/* Large screens: plain links after the menu, separated by a line */
+@media (min-width: 760px) {
+  .languages {
+    margin-top: 0;
+    padding-left: 16px;
+    border-left: 1.5px solid var(--ink);
+  }
+  .link {
+    min-width: 0;
+    min-height: 0;
+    border: 0;
+  }
+}

@@ -1,9 +1,12 @@
+import { useText } from "../locales/useText";
 import styles from "./Footer.module.css";
 
 function Footer() {
+  const text = useText().site;
+
   return(
     <footer className={styles.footer}>
-      © 2026 Sebastián Prieto Tovar · Bogotá, Colombia
+      {text.footer}
     </footer>
   )
 }

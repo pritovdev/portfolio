@@ -1,7 +1,10 @@
 import { ExternalLink } from "lucide-react";
+import { useText } from "../locales/useText";
 import styles from "./ProjectCard.module.css";
 
 function ProjectCard({ project }) {
+  const text = useText().projects;
+
   return (
     <article className={styles.card}>
       <h2>
@@ -11,7 +14,7 @@ function ProjectCard({ project }) {
       </h2>
       <p>{project.summary}</p>
 
-      <h3>How it was built</h3>
+      <h3>{text.howItWasBuilt}</h3>
       <ul className={styles.points}>
         {project.points.map((point) => (
           <li key={point}>{point}</li>
