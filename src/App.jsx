@@ -20,6 +20,8 @@ function App() {
       <main>
         <Routes>
           <Route path="/about" element={<About />} />
+          <Route path="/fr/about" element={<About />} />
+          <Route path="/es/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/education" element={<Education />} />
           <Route path="/experience" element={<Experience />} />
