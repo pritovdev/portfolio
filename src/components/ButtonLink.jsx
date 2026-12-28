@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
+import { useLocalPath } from "../locales/useText";
 import styles from "./ButtonLink.module.css";
 
 function ButtonLink({ to, secondary, children, href }) {
+  const localPath = useLocalPath();
   const buttonClass = secondary ? `${styles.button} ${styles.secondary}` : styles.button;
 
   if (href) {
@@ -13,7 +15,7 @@ function ButtonLink({ to, secondary, children, href }) {
   }
   
   return (
-    <Link className={buttonClass} to={to}>{children}</Link>
+    <Link className={buttonClass} to={localPath(to)}>{children}</Link>
   )
 }
 

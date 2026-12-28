@@ -15,6 +15,9 @@ const es = {
       { value: "ArcGIS", label: "Online, Pro y Python" },
     ],
   },
+  nav: {
+    home: "Inicio", about: "Sobre mí", experience: "Experiencia", skills: "Habilidades", projects: "Proyectos", education: "Educación", contact: "Contacto", menu: "Menú", open: "Abrir menú", close: "Cerrar menú",
+  },
 };
 
 export default es;

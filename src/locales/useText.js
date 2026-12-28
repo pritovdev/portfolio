@@ -14,3 +14,11 @@ export function useLanguage() {
 export function useText() {
   return languages[useLanguage()];
 };
+
+export function useLocalPath() {
+  const language = useLanguage();
+  return (path) => {
+    if (language === "en") return path;
+    return path === "/" ? `/${language}` : `/${language}${path}` 
+  }
+}

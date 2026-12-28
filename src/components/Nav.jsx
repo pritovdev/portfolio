@@ -1,19 +1,24 @@
 import { useRef } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import { useText, useLocalPath } from "../locales/useText";
 import styles from "./Nav.module.css";
 
-const pages = [
-  { to: "/", name: "Home" },
-  { to: "/about", name: "About" },
-  { to: "/experience", name: "Experience" },
-  { to: "/skills", name: "Skills" },
-  { to: "/projects", name: "Projects" },
-  { to: "/education", name: "Education" },
-  { to: "/contact", name: "Contact" },
-];
 
 function Nav() {
+  const text = useText().nav;
+  const localPath = useLocalPath();
+  
+  const pages = [
+    { to: "/", name: text.home },
+    { to: "/about", name: text.about },
+    { to: "/experience", name: text.experience },
+    { to: "/skills", name: text.skills },
+    { to: "/projects", name: text.projects },
+    { to: "/education", name: text.education },
+    { to: "/contact", name: text.contact },
+  ];
+
   const menuRef = useRef(null);
   const linkClass = ({ isActive }) => isActive ? `${styles.link} ${styles.active}` : styles.link;
 
@@ -35,27 +40,27 @@ function Nav() {
   return (
     <header className={styles.header}>
       {/* Small screens: name and menu button */}
-      <Link className={styles.name} to="/">Sebastián Prieto</Link>
-      <button type="button" className={styles.menuButton} aria-label="Open menu" onClick={openMenu}>
+      <Link className={styles.name} to={localPath("/")}>Sebastián Prieto</Link>
+      <button type="button" className={styles.menuButton} aria-label={text.openMenu} onClick={openMenu}>
         <Menu size={28} aria-hidden="true" />
       </button>
 
       {/* Large screens: links in a row */}
       <nav className={styles.nav}>
         {pages.map((page) => (
-          <NavLink key={page.to} className={linkClass} to={page.to}>{page.name}</NavLink>
+          <NavLink key={page.to} className={linkClass} to={localPath(page.to)} end={page.to === "/"}>{page.name}</NavLink>
         ))}
       </nav>
 
       {/* Sidebar: hidden until the menu button opens it */}
-      <dialog ref={menuRef} className={styles.menu} aria-label="Menu" onClick={handleMenuClick}>
+      <dialog ref={menuRef} className={styles.menu} aria-label={text.menu} onClick={handleMenuClick}>
         <div className={styles.menuContent}>
-          <button type="button" className={styles.closeButton} aria-label="Close menu" onClick={closeMenu}>
+          <button type="button" className={styles.closeButton} aria-label={text.closeMenu} onClick={closeMenu}>
             <X size={28} aria-hidden="true" />
           </button>
           <nav className={styles.menuLinks}>
             {pages.map((page) => (
-              <NavLink key={page.to} className={linkClass} to={page.to} onClick={closeMenu}>{page.name}</NavLink>
+              <NavLink key={page.to} className={linkClass} to={localPath(page.to)} end={page.to === "/"} onClick={closeMenu}>{page.name}</NavLink>
             ))}
           </nav>
         </div>
