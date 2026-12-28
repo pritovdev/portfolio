@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { useText, useLocalPath } from "../locales/useText";
+import LanguageLinks from "./LanguageLinks";
 import styles from "./Nav.module.css";
 
 
@@ -41,7 +42,7 @@ function Nav() {
     <header className={styles.header}>
       {/* Small screens: name and menu button */}
       <Link className={styles.name} to={localPath("/")}>Sebastián Prieto</Link>
-      <button type="button" className={styles.menuButton} aria-label={text.openMenu} onClick={openMenu}>
+      <button type="button" className={styles.menuButton} aria-label={text.open} onClick={openMenu}>
         <Menu size={28} aria-hidden="true" />
       </button>
 
@@ -50,18 +51,20 @@ function Nav() {
         {pages.map((page) => (
           <NavLink key={page.to} className={linkClass} to={localPath(page.to)} end={page.to === "/"}>{page.name}</NavLink>
         ))}
+        <LanguageLinks />
       </nav>
 
       {/* Sidebar: hidden until the menu button opens it */}
       <dialog ref={menuRef} className={styles.menu} aria-label={text.menu} onClick={handleMenuClick}>
         <div className={styles.menuContent}>
-          <button type="button" className={styles.closeButton} aria-label={text.closeMenu} onClick={closeMenu}>
+          <button type="button" className={styles.closeButton} aria-label={text.close} onClick={closeMenu}>
             <X size={28} aria-hidden="true" />
           </button>
           <nav className={styles.menuLinks}>
             {pages.map((page) => (
               <NavLink key={page.to} className={linkClass} to={localPath(page.to)} end={page.to === "/"} onClick={closeMenu}>{page.name}</NavLink>
             ))}
+            <LanguageLinks onClick={closeMenu} />
           </nav>
         </div>
       </dialog>
