@@ -147,6 +147,18 @@ const es = {
     title: "Página no encontrada",
     button: "Volver al inicio",
   },
+  earthquakes: {
+    title: "Sismos recientes",
+    loading: "Cargando los sismos…",
+    error: "No se pudieron cargar los sismos. Inténtalo más tarde.",
+    count: "sismos de magnitud 2,5 o mayor en la última semana",
+    place: "Ubicación",
+    magnitude: "Magnitud",
+    depth: "Profundidad",
+    date: "Fecha y hora",
+    depthClasses: ["Superficial (0–70 km)", "Intermedio (70–300 km)", "Profundo (más de 300 km)"],
+    sizeNote: "Entre más grande el círculo, más fuerte el sismo.",
+  },
 };
 
 export default es;

@@ -4,6 +4,7 @@ import { setWorkerUrl } from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import styles from "./Earthquakes.module.css";
+import { useText, useLanguage } from "../locales/useText";
 
 setWorkerUrl(workerUrl);
 const APIurl = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson";
@@ -18,9 +19,9 @@ const view = {
 }
 
 const depthSize = [
-  { label: "Shallow (0-70km)", color: "#d6127e"},
-  { label: "Intermediate (70-300km)", color: "#a8551b"},
-  { label: "Deep (over 300km)", color: "#13242e"},
+  { color: "#d6127e"},
+  { color: "#a8551b"},
+  { color: "#13242e"},
 ];
 
 const earthquakeLayer = {
@@ -54,6 +55,9 @@ function addDepth(data) {
 }
 
 function Earthquakes() {
+  const text = useText().earthquakes;
+  const language = useLanguage();
+  
   const [earthquakes, setEarthquakes] = useState(null);
   const [error, setError] = useState(false);
   const [selected, setSelected] = useState(null);
@@ -73,14 +77,14 @@ function Earthquakes() {
       .catch(() => setError(true));
   }, []);
 
-  let message = "Loading data...";
-  if (error) message = "The data could not be loaded.";
-  else if (earthquakes) message = `There have been ${earthquakes.features.length} earthquakes with a 2.5+ magnitude in the last week`
+  let message = text.loading;
+  if (error) message = text.error;
+  else if (earthquakes) message = `${earthquakes.features.length} ${text.count}`
 
 
   return (
     <section className="page">
-      <h1>Earthquakes</h1>
+      <h1>{text.title}</h1>
       <p>{message}</p>
       <div className={styles.map}>
         <Map initialViewState={view} style={mapSize} mapStyle="https://tiles.openfreemap.org/styles/positron" interactiveLayerIds={["earthquakes"]} onClick={handleClick}>
@@ -97,24 +101,24 @@ function Earthquakes() {
             closeOnClick={false}
             className={styles.popup}
             >
-              <strong>Location: {selected.properties.place}</strong>
-              <p>Magnitude: {selected.properties.mag}</p>
-              <p>Depth (km): {Math.round(selected.properties.depth)}</p>
-              <p>Date & time: {new Date(selected.properties.time).toLocaleString()}</p>
+              <strong>{text.place}: {selected.properties.place}</strong>
+              <p>{text.magnitude}: {selected.properties.mag}</p>
+              <p>{text.depth} (km): {Math.round(selected.properties.depth)}</p>
+              <p>{text.date}: {new Date(selected.properties.time).toLocaleString(language)}</p>
             </Popup>
           )}
         </Map>
       </div>
-      <h2 className={styles.legendTitle}>Depth</h2>
+      <h2 className={styles.legendTitle}>{text.depth}</h2>
       <ul className={styles.legend}>
-        {depthSize.map((item)=> (
-          <li key={item.label}>
+        {depthSize.map((item, index)=> (
+          <li key={item.color}>
             <span style={{ backgroundColor: item.color }} aria-hidden="true"></span>
-            {item.label}
+            {text.depthClasses[index]}
           </li>
         ))}
       </ul>
-      <p>Larger circles mean stronger earthquakes.</p>
+      <p>{text.sizeNote}</p>
     </section>
   )
 }

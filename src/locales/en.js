@@ -147,6 +147,18 @@ const en = {
     title: "Page not found",
     button: "Back to Home",
   },
+  earthquakes: {
+    title: "Recent Earthquakes",
+    loading: "Loading earthquakes…",
+    error: "The earthquakes could not be loaded. Please try again later.",
+    count: "earthquakes of magnitude 2.5 or higher in the past week",
+    place: "Location",
+    magnitude: "Magnitude",
+    depth: "Depth",
+    date: "Date and time",
+    depthClasses: ["Shallow (0–70 km)", "Intermediate (70–300 km)", "Deep (over 300 km)"],
+    sizeNote: "The larger the circle, the stronger the earthquake.",
+  },
 };
 
 export default en;
