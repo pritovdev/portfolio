@@ -11,6 +11,7 @@ import Skills from "./pages/Skills";
 import NotFound from "./pages/NotFound";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
+import Earthquakes from "./pages/Earthquakes";
 
 
 function App() {
@@ -39,6 +40,7 @@ function App() {
               <Route path="education" element={<Education />} />
               <Route path="experience" element={<Experience />} />
               <Route path="projects" element={<Projects />} />
+              <Route path="projects/earthquakes" element={<Earthquakes />} />
               <Route path="skills" element={<Skills />} />
             </Route>
           ))}
