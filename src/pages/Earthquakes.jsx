@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
-import Map, { Source, Layer } from "react-map-gl/maplibre";
+import Map, { Source, Layer, Popup } from "react-map-gl/maplibre";
 import { setWorkerUrl } from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 
 setWorkerUrl(workerUrl);
 const APIurl = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson";
-const styles = {
+const mapSize = {
   width: "100%",
   height: 500
 }
@@ -15,6 +15,12 @@ const view = {
   latitude: 4.60971,
   zoom: 1,
 }
+
+const depthSize = [
+  { label: "Shallow (0-70km)", color: "#d6127e"},
+  { label: "Intermediate (70-300km)", color: "#a8551b"},
+  { label: "Deep (over 300km)", color: "#13242e"},
+];
 
 const earthquakeLayer = {
   id: "earthquakes",
@@ -25,13 +31,15 @@ const earthquakeLayer = {
     8, 20,
   ],
   "circle-color": ["step", ["get", "depth"],
-  "#d6127e",
-  70, "#a8551b",
-  300, "#13242e"
+  depthSize[0].color,
+  70, depthSize[1].color,
+  300, depthSize[2].color,
   ],
   "circle-opacity": 0.6,
   },
 };
+
+
 
 function addDepth(data) {
   const features = data.features.map((feature) => ({
@@ -47,6 +55,11 @@ function addDepth(data) {
 function Earthquakes() {
   const [earthquakes, setEarthquakes] = useState(null);
   const [error, setError] = useState(false);
+  const [selected, setSelected] = useState(null);
+
+  function handleClick(event) {
+    setSelected(event.features[0] ?? null);
+  } 
 
   useEffect(() => {
     fetch(APIurl)
@@ -68,13 +81,37 @@ function Earthquakes() {
     <section className="page">
       <h1>Earthquakes</h1>
       <p>{message}</p>
-      <Map initialViewState={view} style={styles} mapStyle="https://tiles.openfreemap.org/styles/positron">
-      {earthquakes && (
-        <Source id="earthquakes" type="geojson" data={earthquakes}>
-          <Layer {...earthquakeLayer} />
-        </Source>
-      )}
+      <Map initialViewState={view} style={mapSize} mapStyle="https://tiles.openfreemap.org/styles/positron" interactiveLayerIds={["earthquakes"]} onClick={handleClick}>
+        {earthquakes && (
+          <Source id="earthquakes" type="geojson" data={earthquakes}>
+            <Layer {...earthquakeLayer} />
+          </Source>
+        )}
+        {selected && (
+          <Popup 
+          latitude={selected.geometry.coordinates[1]}
+          longitude={selected.geometry.coordinates[0]}
+          onClose={()=> setSelected(null)}
+          closeOnClick={false}
+          style={{ color: "#13242e" }}
+          >
+            <strong>Location: {selected.properties.place}</strong>
+            <p>Magnitude: {selected.properties.mag}</p>
+            <p>Depth (km): {Math.round(selected.properties.depth)}</p>
+            <p>Date & time: {new Date(selected.properties.time).toLocaleString()}</p>
+          </Popup>
+        )}
       </Map>
+      <h2>Depth</h2>
+      <ul>
+        {depthSize.map((item)=> (
+          <li key={item.label}>
+            <span style={{ backgroundColor: item.color }} aria-hidden="true"></span>
+            {item.label}
+          </li>
+        ))}
+      </ul>
+      <p>Larger circles mean stronger earthquakes.</p>
     </section>
   )
 }
