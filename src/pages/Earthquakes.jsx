@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import Map from "react-map-gl/maplibre";
+import Map, { Source, Layer } from "react-map-gl/maplibre";
 import { setWorkerUrl } from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -13,8 +13,21 @@ const styles = {
 const view = {
   longitude: -74.08175,
   latitude: 4.60971,
-  zoom: 4,
+  zoom: 1,
 }
+
+const earthquakeLayer = {
+  id: "earthquakes",
+  type: "circle",
+  paint: {
+    "circle-radius": ["interpolate", ["linear"], ["get", "mag"],
+    2.5, 2.5,
+    8, 20,
+  ],
+  "circle-color": "#d6127e",
+  "circle-opacity": 0.6,
+  },
+};
 
 function Earthquakes() {
   const [earthquakes, setEarthquakes] = useState(null);
@@ -39,7 +52,13 @@ function Earthquakes() {
     <section className="page">
       <h1>Earthquakes</h1>
       <p>{message}</p>
-      <Map initialViewState={view} style={styles} mapStyle="https://tiles.openfreemap.org/styles/positron" />
+      <Map initialViewState={view} style={styles} mapStyle="https://tiles.openfreemap.org/styles/positron">
+      {earthquakes && (
+        <Source id="earthquakes" type="geojson" data={earthquakes}>
+          <Layer {...earthquakeLayer} />
+        </Source>
+      )}
+      </Map>
     </section>
   )
 }
