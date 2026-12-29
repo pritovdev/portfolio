@@ -24,10 +24,25 @@ const earthquakeLayer = {
     2.5, 2.5,
     8, 20,
   ],
-  "circle-color": "#d6127e",
+  "circle-color": ["step", ["get", "depth"],
+  "#d6127e",
+  70, "#a8551b",
+  300, "#13242e"
+  ],
   "circle-opacity": 0.6,
   },
 };
+
+function addDepth(data) {
+  const features = data.features.map((feature) => ({
+    ...feature,
+    properties: {
+      ...feature.properties,
+      depth: feature.geometry.coordinates[2]
+    }
+  }));
+  return {...data, features };
+}
 
 function Earthquakes() {
   const [earthquakes, setEarthquakes] = useState(null);
@@ -39,6 +54,7 @@ function Earthquakes() {
         if(!response.ok) throw new Error("Request failed.");
         return response.json();
       })
+      .then((data) => addDepth(data))
       .then((data) => setEarthquakes(data))
       .catch(() => setError(true));
   }, []);
