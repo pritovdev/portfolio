@@ -3,6 +3,7 @@ import Map, { Source, Layer, Popup } from "react-map-gl/maplibre";
 import { setWorkerUrl } from "maplibre-gl";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
+import styles from "./Earthquakes.module.css";
 
 setWorkerUrl(workerUrl);
 const APIurl = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson";
@@ -81,29 +82,31 @@ function Earthquakes() {
     <section className="page">
       <h1>Earthquakes</h1>
       <p>{message}</p>
-      <Map initialViewState={view} style={mapSize} mapStyle="https://tiles.openfreemap.org/styles/positron" interactiveLayerIds={["earthquakes"]} onClick={handleClick}>
-        {earthquakes && (
-          <Source id="earthquakes" type="geojson" data={earthquakes}>
-            <Layer {...earthquakeLayer} />
-          </Source>
-        )}
-        {selected && (
-          <Popup 
-          latitude={selected.geometry.coordinates[1]}
-          longitude={selected.geometry.coordinates[0]}
-          onClose={()=> setSelected(null)}
-          closeOnClick={false}
-          style={{ color: "#13242e" }}
-          >
-            <strong>Location: {selected.properties.place}</strong>
-            <p>Magnitude: {selected.properties.mag}</p>
-            <p>Depth (km): {Math.round(selected.properties.depth)}</p>
-            <p>Date & time: {new Date(selected.properties.time).toLocaleString()}</p>
-          </Popup>
-        )}
-      </Map>
-      <h2>Depth</h2>
-      <ul>
+      <div className={styles.map}>
+        <Map initialViewState={view} style={mapSize} mapStyle="https://tiles.openfreemap.org/styles/positron" interactiveLayerIds={["earthquakes"]} onClick={handleClick}>
+          {earthquakes && (
+            <Source id="earthquakes" type="geojson" data={earthquakes}>
+              <Layer {...earthquakeLayer} />
+            </Source>
+          )}
+          {selected && (
+            <Popup 
+            latitude={selected.geometry.coordinates[1]}
+            longitude={selected.geometry.coordinates[0]}
+            onClose={()=> setSelected(null)}
+            closeOnClick={false}
+            className={styles.popup}
+            >
+              <strong>Location: {selected.properties.place}</strong>
+              <p>Magnitude: {selected.properties.mag}</p>
+              <p>Depth (km): {Math.round(selected.properties.depth)}</p>
+              <p>Date & time: {new Date(selected.properties.time).toLocaleString()}</p>
+            </Popup>
+          )}
+        </Map>
+      </div>
+      <h2 className={styles.legendTitle}>Depth</h2>
+      <ul className={styles.legend}>
         {depthSize.map((item)=> (
           <li key={item.label}>
             <span style={{ backgroundColor: item.color }} aria-hidden="true"></span>
