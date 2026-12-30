@@ -5,6 +5,7 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import styles from "./Earthquakes.module.css";
 import { useText, useLanguage } from "../locales/useText";
+import { useDarkMode } from "../components/useDarkMode";
 
 setWorkerUrl(workerUrl);
 const APIurl = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson";
@@ -18,13 +19,10 @@ const view = {
   zoom: 1,
 }
 
-const depthSize = [
-  { color: "#d6127e"},
-  { color: "#a8551b"},
-  { color: "#13242e"},
-];
+const lightColors = ["#d6127e",	"#a8551b",	"#13242e"];
+const darkColors = ["#ff4fae",	"#d98a4e",	"#e6efe9"]
 
-const earthquakeLayer = {
+const getEarthquakeLayer = (colors) => ({
   id: "earthquakes",
   type: "circle",
   paint: {
@@ -33,13 +31,16 @@ const earthquakeLayer = {
     8, 20,
   ],
   "circle-color": ["step", ["get", "depth"],
-  depthSize[0].color,
-  70, depthSize[1].color,
-  300, depthSize[2].color,
+  colors[0],
+  70, colors[1],
+  300, colors[2],
   ],
   "circle-opacity": 0.6,
   },
-};
+});
+
+const lightUrl = "https://tiles.openfreemap.org/styles/positron";
+const darkUrl = "https://tiles.openfreemap.org/styles/dark";
 
 
 
@@ -57,6 +58,8 @@ function addDepth(data) {
 function Earthquakes() {
   const text = useText().earthquakes;
   const language = useLanguage();
+  const isDark = useDarkMode();
+  const colors = isDark ? darkColors : lightColors;
   
   const [earthquakes, setEarthquakes] = useState(null);
   const [error, setError] = useState(false);
@@ -87,10 +90,10 @@ function Earthquakes() {
       <h1>{text.title}</h1>
       <p>{message}</p>
       <div className={styles.map}>
-        <Map initialViewState={view} style={mapSize} mapStyle="https://tiles.openfreemap.org/styles/positron" interactiveLayerIds={["earthquakes"]} onClick={handleClick}>
+        <Map initialViewState={view} style={mapSize} mapStyle={isDark ? darkUrl : lightUrl} interactiveLayerIds={["earthquakes"]} onClick={handleClick}>
           {earthquakes && (
             <Source id="earthquakes" type="geojson" data={earthquakes}>
-              <Layer {...earthquakeLayer} />
+              <Layer {...getEarthquakeLayer(colors)} />
             </Source>
           )}
           {selected && (
@@ -111,9 +114,9 @@ function Earthquakes() {
       </div>
       <h2 className={styles.legendTitle}>{text.depth}</h2>
       <ul className={styles.legend}>
-        {depthSize.map((item, index)=> (
-          <li key={item.color}>
-            <span style={{ backgroundColor: item.color }} aria-hidden="true"></span>
+        {colors.map((color, index)=> (
+          <li key={color}>
+            <span style={{ backgroundColor: color }} aria-hidden="true"></span>
             {text.depthClasses[index]}
           </li>
         ))}
