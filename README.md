@@ -9,6 +9,8 @@ I'm a GIS Analyst, Database Developer and Civil Engineer based in Bogotá, Colom
 ## Features
 
 - Survey map design, with contour lines and a pipeline route drawn in SVG
+- [Interactive map](https://gisprieto.dev/projects/earthquakes) of the past week's earthquakes around the world, sized by magnitude and colored by depth, with live USGS data
+- English, Spanish and French, with the language in the URL
 - Light and dark mode, following the visitor's device
 - Works on phones, with a sidebar menu on small screens
 - Contact form that sends messages without leaving the site
@@ -20,6 +22,7 @@ I'm a GIS Analyst, Database Developer and Civil Engineer based in Bogotá, Colom
 - **React Router**: one route per page
 - **Vite**: development server and production build
 - **CSS Modules**: styles for each component, with shared CSS variables for the colors
+- **MapLibre GL JS** and **react-map-gl**: the earthquake map, with basemaps from OpenFreeMap
 - **Formspree**: delivers the contact form messages
 - **Lucide** and **Overpass**: icons and font
 
@@ -42,7 +45,6 @@ The site is hosted on Hostinger, which builds and publishes the `main` branch fr
 
 ## What's next
 
-- An interactive map of earthquakes in Colombia, using public USGS data
 - A pipeline route analysis with public elevation data
 - A Bogotá services finder with PostGIS and FastAPI
 

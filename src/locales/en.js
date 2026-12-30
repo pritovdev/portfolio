@@ -98,6 +98,19 @@ const en = {
         href: "https://github.com/pritovdev/portfolio",
         action: "View the code on GitHub",
       },
+      {
+        name: "Earthquake Map",
+        summary: "An interactive map of the past week's earthquakes around the world, with live data from the U.S. Geological Survey (USGS).",
+        points: [
+          "GeoJSON data loaded from the USGS each time the page opens",
+          "Circles sized by magnitude and colored by depth",
+          "Details of each earthquake in a popup",
+          "Basemap and colors that adapt to light and dark mode",
+        ],
+        tools: ["MapLibre GL JS", "React", "GeoJSON", "OpenFreeMap"],
+        to: "/projects/earthquakes",
+        action: "Open the map",
+      },
     ],
   },
   education: {
@@ -146,6 +159,19 @@ const en = {
   notFound: {
     title: "Page not found",
     button: "Back to Home",
+  },
+  earthquakes: {
+    title: "Recent Earthquakes",
+    loading: "Loading earthquakes…",
+    error: "The earthquakes could not be loaded. Please try again later.",
+    count: "earthquakes of magnitude 2.5 or higher in the past week",
+    place: "Location",
+    magnitude: "Magnitude",
+    depth: "Depth",
+    date: "Date and time",
+    depthClasses: ["Shallow (0–70 km)", "Intermediate (70–300 km)", "Deep (over 300 km)"],
+    sizeNote: "The larger the circle, the stronger the earthquake.",
+    back: "Back to projects",
   },
 };
 

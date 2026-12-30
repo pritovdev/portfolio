@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import { useLanguage, useText } from "./locales/useText";
 import About from "./pages/About";
@@ -12,6 +12,7 @@ import NotFound from "./pages/NotFound";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 
+const Earthquakes = lazy(() => import("./pages/Earthquakes"));
 
 function App() {
   const prefixes = ["/", "/es", "/fr"];
@@ -39,6 +40,11 @@ function App() {
               <Route path="education" element={<Education />} />
               <Route path="experience" element={<Experience />} />
               <Route path="projects" element={<Projects />} />
+              <Route path="projects/earthquakes" element={
+                <Suspense fallback={null}>
+                  <Earthquakes />
+                </Suspense>
+              } />
               <Route path="skills" element={<Skills />} />
             </Route>
           ))}

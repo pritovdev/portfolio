@@ -1,0 +1,83 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.back:hover {
+  color: var(--magenta-route);
+}
+.back:focus-visible {
+  outline: 3px solid var(--magenta-route);
+  outline-offset: 2px;
+}
+.map {
+  border: 1.5px solid var(--ink);
+}
+.legendTitle {
+  margin: 20px 0 12px;
+  font-size: 20px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+/* The outline keeps the dark circle visible in dark mode */
+.legend span {
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+}
+
+/* :global reaches the class names that MapLibre creates */
+.popup :global(.maplibregl-popup-content) {
+  padding: 12px 36px 12px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: var(--land);
+  box-shadow: none;
+  color: var(--ink);
+  font-family: 'Overpass', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.popup p {
+  margin: 4px 0 0;
+}
+.popup :global(.maplibregl-popup-close-button) {
+  width: 32px;
+  height: 32px;
+  color: var(--ink);
+  font-size: 20px;
+}
+.popup :global(.maplibregl-popup-close-button):hover {
+  background: var(--sea);
+}
+.popup :global(.maplibregl-popup-close-button):focus-visible {
+  outline: 3px solid var(--magenta-route);
+}
+/* The small arrow is made of borders: only the side touching the box has colour */
+.popup[class*="anchor-top"] :global(.maplibregl-popup-tip) {
+  border-bottom-color: var(--ink);
+}
+.popup[class*="anchor-bottom"] :global(.maplibregl-popup-tip) {
+  border-top-color: var(--ink);
+}
+.popup[class*="anchor-left"] :global(.maplibregl-popup-tip) {
+  border-right-color: var(--ink);
+}
+.popup[class*="anchor-right"] :global(.maplibregl-popup-tip) {
+  border-left-color: var(--ink);
+}

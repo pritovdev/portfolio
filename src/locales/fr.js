@@ -98,6 +98,19 @@ const fr = {
         href: "https://github.com/pritovdev/portfolio",
         action: "Voir le code sur GitHub",
       },
+      {
+        name: "Carte des séismes",
+        summary: "Carte interactive des séismes de la dernière semaine dans le monde, avec les données à jour de l'Institut d'études géologiques des États-Unis (USGS).",
+        points: [
+          "Données GeoJSON récupérées auprès de l'USGS à chaque ouverture de la page",
+          "Cercles dont la taille varie selon la magnitude et la couleur selon la profondeur",
+          "Détails de chaque séisme dans une fenêtre contextuelle",
+          "Fond de carte et couleurs adaptés aux modes clair et sombre",
+        ],
+        tools: ["MapLibre GL JS", "React", "GeoJSON", "OpenFreeMap"],
+        to: "/projects/earthquakes",
+        action: "Ouvrir la carte",
+      },
     ],
   },
   education: {
@@ -146,6 +159,19 @@ const fr = {
   notFound: {
     title: "Page introuvable",
     button: "Retour à l'accueil",
+  },
+  earthquakes: {
+    title: "Séismes récents",
+    loading: "Chargement des séismes…",
+    error: "Impossible de charger les séismes. Veuillez réessayer plus tard.",
+    count: "séismes de magnitude 2,5 ou plus au cours de la dernière semaine",
+    place: "Lieu",
+    magnitude: "Magnitude",
+    depth: "Profondeur",
+    date: "Date et heure",
+    depthClasses: ["Superficiel (0–70 km)", "Intermédiaire (70–300 km)", "Profond (plus de 300 km)"],
+    sizeNote: "Plus le cercle est grand, plus le séisme est fort.",
+    back: "Retour aux projets",
   },
 };
 

@@ -1,16 +1,23 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, ArrowRight } from "lucide-react";
 import { useText } from "../locales/useText";
 import styles from "./ProjectCard.module.css";
+import { Link } from "react-router-dom";
+import { useLocalPath } from "../locales/useText";
 
 function ProjectCard({ project }) {
   const text = useText().projects;
+  const localPath = useLocalPath();
 
   return (
     <article className={styles.card}>
       <h2>
-        <a className={styles.link} href={project.href} target="_blank" rel="noreferrer">
-          {project.name}
-        </a>
+        {project.to ? (
+          <Link className={styles.link} to={localPath(project.to)}>{project.name}</Link>
+        ) : (
+          <a className={styles.link} href={project.href} target="_blank" rel="noreferrer">
+            {project.name}
+          </a>
+        )}
       </h2>
       <p>{project.summary}</p>
 
@@ -26,10 +33,17 @@ function ProjectCard({ project }) {
           <li key={tool}>{tool}</li>
         ))}
       </ul>
+      
+      {project.to ? (
+        <p className={styles.action}>
+          {project.action} <ArrowRight size={18} aria-hidden="true" />
+        </p>
 
-      <p className={styles.action}>
-        {project.action} <ExternalLink size={18} aria-hidden="true" />
-      </p>
+      ) : (
+        <p className={styles.action}>
+          {project.action} <ExternalLink size={18} aria-hidden="true" />
+        </p>
+      )}
     </article>
   )
 }
