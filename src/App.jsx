@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import { useLanguage, useText } from "./locales/useText";
 import About from "./pages/About";
@@ -11,13 +11,13 @@ import Skills from "./pages/Skills";
 import NotFound from "./pages/NotFound";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
-import Earthquakes from "./pages/Earthquakes";
 
 
 function App() {
   const prefixes = ["/", "/es", "/fr"];
   const language = useLanguage();
   const { title, description } = useText().site;
+  const Map = lazy(() => import("./pages/Earthquakes"));
 
   // Updates the parts of index.html that React doesn't draw
   useEffect(() => {
@@ -40,7 +40,11 @@ function App() {
               <Route path="education" element={<Education />} />
               <Route path="experience" element={<Experience />} />
               <Route path="projects" element={<Projects />} />
-              <Route path="projects/earthquakes" element={<Earthquakes />} />
+              <Route path="projects/earthquakes" element={
+                <Suspense fallback={null}>
+                  <Map />
+                </Suspense>
+              } />
               <Route path="skills" element={<Skills />} />
             </Route>
           ))}
