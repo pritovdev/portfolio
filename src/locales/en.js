@@ -171,6 +171,7 @@ const en = {
     date: "Date and time",
     depthClasses: ["Shallow (0–70 km)", "Intermediate (70–300 km)", "Deep (over 300 km)"],
     sizeNote: "The larger the circle, the stronger the earthquake.",
+    back: "Back to projects",
   },
 };
 

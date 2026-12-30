@@ -1,3 +1,18 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.back:hover {
+  color: var(--magenta-route);
+}
+.back:focus-visible {
+  outline: 3px solid var(--magenta-route);
+  outline-offset: 2px;
+}
 .map {
   border: 1.5px solid var(--ink);
 }

@@ -1,11 +1,13 @@
 import { useState, useEffect } from "react";
-import Map, { Source, Layer, Popup } from "react-map-gl/maplibre";
+import { Link } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 import { setWorkerUrl } from "maplibre-gl";
+import { useText, useLanguage, useLocalPath } from "../locales/useText";
+import { useDarkMode } from "../components/useDarkMode";
+import Map, { Source, Layer, Popup } from "react-map-gl/maplibre";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "maplibre-gl/dist/maplibre-gl.css";
 import styles from "./Earthquakes.module.css";
-import { useText, useLanguage } from "../locales/useText";
-import { useDarkMode } from "../components/useDarkMode";
 
 setWorkerUrl(workerUrl);
 const APIurl = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson";
@@ -60,6 +62,7 @@ function Earthquakes() {
   const language = useLanguage();
   const isDark = useDarkMode();
   const colors = isDark ? darkColors : lightColors;
+  const localPath = useLocalPath();
   
   const [earthquakes, setEarthquakes] = useState(null);
   const [error, setError] = useState(false);
@@ -87,6 +90,10 @@ function Earthquakes() {
 
   return (
     <section className="page">
+      <Link className={styles.back} to={localPath("/projects")}>
+        <ArrowLeft size={18} aria-hidden="true" />
+        {text.back}
+      </Link>
       <h1>{text.title}</h1>
       <p>{message}</p>
       <div className={styles.map}>

@@ -171,6 +171,7 @@ const fr = {
     date: "Date et heure",
     depthClasses: ["Superficiel (0–70 km)", "Intermédiaire (70–300 km)", "Profond (plus de 300 km)"],
     sizeNote: "Plus le cercle est grand, plus le séisme est fort.",
+    back: "Retour aux projets",
   },
 };
 
