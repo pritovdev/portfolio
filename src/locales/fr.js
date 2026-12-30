@@ -98,6 +98,19 @@ const fr = {
         href: "https://github.com/pritovdev/portfolio",
         action: "Voir le code sur GitHub",
       },
+      {
+        name: "Carte des séismes",
+        summary: "Carte interactive des séismes de la dernière semaine dans le monde, avec les données à jour de l'Institut d'études géologiques des États-Unis (USGS).",
+        points: [
+          "Données GeoJSON récupérées auprès de l'USGS à chaque ouverture de la page",
+          "Cercles dont la taille varie selon la magnitude et la couleur selon la profondeur",
+          "Détails de chaque séisme dans une fenêtre contextuelle",
+          "Fond de carte et couleurs adaptés aux modes clair et sombre",
+        ],
+        tools: ["MapLibre GL JS", "React", "GeoJSON", "OpenFreeMap"],
+        to: "/projects/earthquakes",
+        action: "Ouvrir la carte",
+      },
     ],
   },
   education: {

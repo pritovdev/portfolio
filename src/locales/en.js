@@ -98,6 +98,19 @@ const en = {
         href: "https://github.com/pritovdev/portfolio",
         action: "View the code on GitHub",
       },
+      {
+        name: "Earthquake Map",
+        summary: "An interactive map of the past week's earthquakes around the world, with live data from the U.S. Geological Survey (USGS).",
+        points: [
+          "GeoJSON data loaded from the USGS each time the page opens",
+          "Circles sized by magnitude and colored by depth",
+          "Details of each earthquake in a popup",
+          "Basemap and colors that adapt to light and dark mode",
+        ],
+        tools: ["MapLibre GL JS", "React", "GeoJSON", "OpenFreeMap"],
+        to: "/projects/earthquakes",
+        action: "Open the map",
+      },
     ],
   },
   education: {

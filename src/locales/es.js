@@ -98,6 +98,19 @@ const es = {
         href: "https://github.com/pritovdev/portfolio",
         action: "Ver el código en GitHub",
       },
+      {
+        name: "Mapa de sismos",
+        summary: "Mapa interactivo de los sismos de la última semana en todo el mundo, con datos actualizados del Servicio Geológico de Estados Unidos (USGS).",
+        points: [
+          "Datos GeoJSON que se consultan en el USGS cada vez que se abre la página",
+          "Círculos con tamaño según la magnitud y color según la profundidad",
+          "Detalles de cada sismo en una ventana emergente",
+          "Mapa base y colores que se adaptan al modo claro y oscuro",
+        ],
+        tools: ["MapLibre GL JS", "React", "GeoJSON", "OpenFreeMap"],
+        to: "/projects/earthquakes",
+        action: "Abrir el mapa",
+      },
     ],
   },
   education: {
