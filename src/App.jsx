@@ -12,12 +12,12 @@ import NotFound from "./pages/NotFound";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 
+const Earthquakes = lazy(() => import("./pages/Earthquakes"));
 
 function App() {
   const prefixes = ["/", "/es", "/fr"];
   const language = useLanguage();
   const { title, description } = useText().site;
-  const Map = lazy(() => import("./pages/Earthquakes"));
 
   // Updates the parts of index.html that React doesn't draw
   useEffect(() => {
@@ -42,7 +42,7 @@ function App() {
               <Route path="projects" element={<Projects />} />
               <Route path="projects/earthquakes" element={
                 <Suspense fallback={null}>
-                  <Map />
+                  <Earthquakes />
                 </Suspense>
               } />
               <Route path="skills" element={<Skills />} />
